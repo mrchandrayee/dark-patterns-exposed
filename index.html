@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1b">
+  <title>Dark Patterns — Exposed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-dot"></span> INTERFACE FIELD GUIDE</a>
+    <span class="top-label">DARK PATTERNS · EXPOSED</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">A SIX-PART INTERACTIVE EXPLAINER</p>
+      <h1>Apps are <em>tricking you.</em></h1>
+      <p class="hero-copy">Six common interface tricks. Try each one, see how it changes the decision, and compare it with a more honest design.</p>
+      <div class="hero-meta"><span>06 PATTERNS</span><span>INTERACTIVE DEMOS</span><span>HONEST ALTERNATIVES</span></div>
+    </section>
+
+    <section class="pattern" id="drip-pricing">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 01 — DRIP PRICING</span><h2>The price <em>grows.</em></h2><p>Extra charges appear late, after the headline price has anchored your expectations.</p></div><span class="index">01 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× HIDDEN FEES</div>
+          <div class="ticket"><div class="ticket-icon">▣</div><div><b>Neon Nights Live</b><small>Sat · 8:00 PM</small><strong>$49</strong></div></div>
+          <div class="section-label">CHECKOUT</div>
+          <div class="price-lines">
+            <div><span>Ticket</span><b>$49.00</b></div>
+            <div><span>Service fee</span><b>+$9.80</b></div>
+            <div><span>Facility fee</span><b>+$4.50</b></div>
+            <div><span>Processing</span><b>+$3.20</b></div>
+            <hr><div class="total"><span>Total</span><b>$66.50</b></div>
+          </div>
+          <div class="result bad-text">+$17.50 added at checkout</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ FULL PRICE UP FRONT</div>
+          <div class="ticket"><div class="ticket-icon">▣</div><div><b>Neon Nights Live</b><small>Sat · 8:00 PM</small><strong>$66.50</strong></div></div>
+          <div class="section-label">PRICE BREAKDOWN</div>
+          <div class="price-lines">
+            <div><span>Ticket</span><b>$49.00</b></div>
+            <div><span>Service fee</span><b>$9.80</b></div>
+            <div><span>Facility fee</span><b>$4.50</b></div>
+            <div><span>Processing</span><b>$3.20</b></div>
+            <hr><div class="total"><span>Total</span><b>$66.50</b></div>
+          </div>
+          <div class="result good-text">Final price shown before checkout</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Show the complete unavoidable price before the user commits.</div>
+    </section>
+
+    <section class="pattern" id="fake-urgency">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 02 — FAKE URGENCY</span><h2>The clock <em>is fake.</em></h2><p>A countdown that restarts manufactures pressure instead of communicating a real deadline.</p></div><span class="index">02 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× RESETTING TIMER</div>
+          <div class="product-art"><div class="shoe-shape"></div></div>
+          <h3>Runner Pro 2</h3><div class="product-price">$89 <s>$129</s></div>
+          <div class="timer-box"><span>◷ &nbsp; SALE ENDS IN</span><strong id="fakeTimer">00:08</strong></div>
+          <button class="primary" id="restartTimer">Buy now · $89</button>
+          <div class="result bad-text" id="fakeResult">The timer resets when it reaches zero.</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ REAL END DATE</div>
+          <div class="product-art"><div class="shoe-shape"></div></div>
+          <h3>Runner Pro 2</h3><div class="product-price">$89 <s>$129</s></div>
+          <div class="timer-box real"><span>▣ &nbsp; SALE ENDS</span><strong>Sunday, 23:59</strong></div>
+          <button class="primary">Buy now · $89</button>
+          <div class="result good-text">One real end date, clearly stated.</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Only count down to a real deadline. Never restart a fake timer.</div>
+    </section>
+
+    <section class="pattern" id="sneak-basket">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 03 — SNEAK INTO BASKET</span><h2>Ticked <em>for you.</em></h2><p>An optional add-on is preselected, quietly increasing the amount the customer pays.</p></div><span class="index">03 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× PRE-TICKED</div>
+          <div class="checkout"><h3>Checkout</h3><small>1 passenger · one way</small><div class="checkout-line"><span>✈ Flight · LIS → BCN</span><b>$120.00</b></div>
+            <label class="insurance selected" for="sneakInsurance"><input id="sneakInsurance" type="checkbox" checked><span><b>Travel insurance</b><small>Delays and lost bags</small></span><strong>+$4.99</strong></label>
+            <div class="checkout-line"><span>Seat</span><b>Standard · Free</b></div>
+            <div class="checkout-line total"><span>Total</span><b id="sneakTotal">$124.99</b></div>
+            <button class="primary" id="sneakPay">Pay $124.99</button>
+          </div>
+          <div class="result bad-text">Optional insurance selected by default.</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ OPT-IN ONLY</div>
+          <div class="checkout"><h3>Checkout</h3><small>1 passenger · one way</small><div class="checkout-line"><span>✈ Flight · LIS → BCN</span><b>$120.00</b></div>
+            <label class="insurance" for="honestInsurance"><input id="honestInsurance" type="checkbox"><span><b>Travel insurance</b><small>Delays and lost bags</small></span><strong>+$4.99</strong></label>
+            <div class="checkout-line"><span>Seat</span><b>Standard · Free</b></div>
+            <div class="checkout-line total"><span>Total</span><b id="honestTotal">$120.00</b></div>
+            <button class="primary" id="honestPay">Pay $120.00</button>
+          </div>
+          <div class="result good-text">Customer chooses whether to add it.</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Optional extras should be clearly disclosed and opt-in, never preselected.</div>
+    </section>
+
+    <section class="pattern" id="confirmshaming">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 04 — CONFIRMSHAMING</span><h2>Guilt as <em>a button.</em></h2><p>Declining an offer is framed to make people feel foolish or guilty.</p></div><span class="index">04 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× GUILT-BASED DECLINE</div>
+          <div class="offer"><div class="gift">♔</div><h3>Get 20% off your first order</h3><p>Join 2M shoppers. Deals every Friday.</p><input type="email" placeholder="you@email.com"><button class="primary" id="guiltAccept">Get my 20% off</button><button class="text-button guilt" id="guiltDecline">No thanks, I hate saving money</button></div>
+          <div class="result bad-text" id="guiltResult">The decline option uses shame.</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ NEUTRAL CHOICE</div>
+          <div class="offer"><div class="gift">♔</div><h3>Get 20% off your first order</h3><p>Join 2M shoppers. Deals every Friday.</p><input type="email" placeholder="you@email.com"><button class="primary" id="neutralAccept">Get my 20% off</button><button class="text-button" id="neutralDecline">No thanks</button></div>
+          <div class="result good-text" id="neutralResult">Both choices are respectful.</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Let people decline without guilt, pressure, or judgement.</div>
+    </section>
+
+    <section class="pattern" id="misdirection">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 05 — MISDIRECTION</span><h2>Yes is big, <em>no is hidden.</em></h2><p>Accept is prominent while rejecting consent is made harder to find.</p></div><span class="index">05 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× UNEQUAL CHOICES</div>
+          <div class="cookie"><h3>We value your privacy</h3><p>We and 842 partners use cookies to personalise ads and measure traffic.</p><button class="primary" id="acceptEasy">Accept all</button><button class="text-button hidden-reject" id="openReject">Manage options</button><div class="reject-step" id="rejectStep" hidden><button id="rejectStepTwo">Manage options</button><button id="rejectStepThree">Reject all</button></div></div>
+          <div class="result bad-text" id="misleadResult">Accept: 1 click · Reject: 3 clicks</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ EQUAL BUTTONS</div>
+          <div class="cookie"><h3>We value your privacy</h3><p>We and 842 partners use cookies to personalise ads and measure traffic.</p><div class="equal-actions"><button id="rejectEqual">Reject all</button><button class="primary" id="acceptEqual">Accept all</button></div><button class="text-button" id="equalManage">Manage options</button></div>
+          <div class="result good-text" id="equalResult">Accept: 1 click · Reject: 1 click</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Give equally visible, equally easy choices for accept and reject.</div>
+    </section>
+
+    <section class="pattern" id="roach-motel">
+      <div class="pattern-head"><div><span class="eyebrow">TRICK 06 — ROACH MOTEL</span><h2>Easy in, <em>hard out.</em></h2><p>Joining is quick, but leaving is buried behind unnecessary steps and obstacles.</p></div><span class="index">06 / 06</span></div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="status bad">× HARD TO CANCEL</div>
+          <div class="membership"><div class="membership-head"><span>TO JOIN</span><b>2 taps</b></div><div class="step-row"><button>Start trial</button><span>→</span><button>Confirm</button></div>
+            <div class="membership-head cancel-head"><span>TO CANCEL</span><b id="cancelCount">7 taps</b></div>
+            <div class="step-grid" id="cancelSteps"><button>Settings</button><button>Account</button><button>Membership</button><button>Manage plan</button><button>Special offer</button><button>Survey</button><button>Are you sure?</button></div>
+            <p class="cancel-done" id="cancelDone" hidden>✓ Plan cancelled</p>
+          </div>
+          <div class="result bad-text" id="cancelResult">Seven steps stand between the user and cancellation.</div>
+        </article>
+        <article class="demo-card honest-card">
+          <div class="status good">✓ EASY TO LEAVE</div>
+          <div class="membership"><div class="membership-head"><span>JOIN OR CANCEL</span><b>1 step each</b></div><div class="fair-actions"><button>Start trial</button><button id="easyCancel">Cancel plan</button></div><p class="cancel-done" id="easyDone" hidden>✓ Plan cancelled</p><p class="small-copy">No retention maze. No required survey.</p></div>
+          <div class="result good-text">Joining and leaving are both straightforward.</div>
+        </article>
+      </div>
+      <div class="lesson"><b>RULE</b> Make cancellation as clear and easy as sign-up.</div>
+    </section>
+
+    <section class="wrap-up">
+      <p class="eyebrow">DARK PATTERNS · EXPOSED</p>
+      <h2>Six tricks.<br><em>Now you'll see them.</em></h2>
+      <div class="recap">
+        <div><b>01</b><strong>Drip pricing</strong><span>Fees add 36% at the last step</span></div>
+        <div><b>02</b><strong>Fake urgency</strong><span>A timer that starts again at zero</span></div>
+        <div><b>03</b><strong>Sneak into basket</strong><span>Insurance ticked for you, +$4.99</span></div>
+        <div><b>04</b><strong>Confirmshaming</strong><span>“No thanks, I hate saving money”</span></div>
+        <div><b>05</b><strong>Misdirection</strong><span>Reject takes 3 clicks, accept takes 1</span></div>
+        <div><b>06</b><strong>Roach motel</strong><span>2 taps to join, 7 to cancel</span></div>
+      </div>
+      <p class="closing">Which one got you?</p>
+      <a class="back-top" href="#">↑ Back to top</a>
+    </section>
+    <footer>INTERACTIVE EDUCATIONAL RECREATION · INSPIRED BY THE UPLOADED VIDEO</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
